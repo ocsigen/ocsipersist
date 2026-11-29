@@ -20,10 +20,10 @@ frontend is the same in every case.
 The storage frontend is documented in module {!Ocsipersist}. It defines several
 interfaces:
 
-- [Ref] — the simplest to use: persistent references;
-- [Store] — a lower-level interface for persistent values;
-- [Polymorphic] — a polymorphic table (using [Marshal]);
-- [Functorial] — a type-safe table built from a value description.
+- [Ref]: the simplest to use, persistent references;
+- [Store]: a lower-level interface for persistent values;
+- [Polymorphic]: a polymorphic table (using [Marshal]);
+- [Functorial]: a type-safe table built from a value description.
 
 See {!Ocsipersist} for the full frontend, and {!Ocsipersist_lib} for the
 backend-independent signatures and functors shared by every backend.
