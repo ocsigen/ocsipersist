@@ -7,9 +7,9 @@ a standalone library or as an extension for Ocsigen Server.
 
 Three backends currently exist:
 
-- {{:../ocsipersist-sqlite/index.html}SQLite}
-- {{:../ocsipersist-dbm/index.html}DBM}
-- {{:../ocsipersist-pgsql/index.html}PostgreSQL}
+- {{:https://ocsigen.org/ocsipersist/latest/ocsipersist-sqlite/index.html}SQLite}
+- {{:https://ocsigen.org/ocsipersist/latest/ocsipersist-dbm/index.html}DBM}
+- {{:https://ocsigen.org/ocsipersist/latest/ocsipersist-pgsql/index.html}PostgreSQL}
 
 You choose a backend by installing the corresponding package
 ([ocsipersist-sqlite], [ocsipersist-dbm] or [ocsipersist-pgsql]); the unified
@@ -34,9 +34,15 @@ Each backend ships an [Ocsipersist_settings] library to configure storage from
 OCaml, and an optional [ocsipersist-*-config] package to configure it from
 Ocsigen Server's configuration file:
 
-- SQLite: {{:../ocsipersist-sqlite/index.html}usage} ·
-  {{:../ocsipersist-sqlite-config/Ocsipersist_config/index.html}server config}
-- DBM: {{:../ocsipersist-dbm/index.html}usage} ·
-  {{:../ocsipersist-dbm-config/Ocsipersist_config/index.html}server config}
-- PostgreSQL: {{:../ocsipersist-pgsql/index.html}usage} ·
-  {{:../ocsipersist-pgsql-config/Ocsipersist_config/index.html}server config}
+- SQLite:
+  {{:https://ocsigen.org/ocsipersist/latest/ocsipersist-sqlite/index.html}usage} ·
+  {{:https://ocsigen.org/ocsipersist/latest/ocsipersist-sqlite-config/Ocsipersist_config/index.html}server
+  config}
+- DBM:
+  {{:https://ocsigen.org/ocsipersist/latest/ocsipersist-dbm/index.html}usage} ·
+  {{:https://ocsigen.org/ocsipersist/latest/ocsipersist-dbm-config/Ocsipersist_config/index.html}server
+  config}
+- PostgreSQL:
+  {{:https://ocsigen.org/ocsipersist/latest/ocsipersist-pgsql/index.html}usage} ·
+  {{:https://ocsigen.org/ocsipersist/latest/ocsipersist-pgsql-config/Ocsipersist_config/index.html}server
+  config}

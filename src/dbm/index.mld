@@ -1,7 +1,9 @@
 {0 ocsipersist-dbm}
 
 DBM backend for Ocsipersist.
-For the API documentation see OPAM package {{:../ocsipersist/Ocsipersist/index.html}ocsipersist}.
+For the API documentation, see module
+{{:https://ocsigen.org/ocsipersist/latest/ocsipersist/Ocsipersist/index.html}[Ocsipersist]} of package
+[ocsipersist].
 This page describes how to configure the DBM backend.
 The DBM backend uses a server process [ocsidbm].
 
@@ -35,4 +37,4 @@ let () =
 
 If you want to configure Ocsipersist-dbm from Ocsigen Server's
 configuration file, use package
-{{:../ocsipersist-dbm-config/Ocsipersist_config/index.html}ocsipersist-dbm-config}.
+{{:https://ocsigen.org/ocsipersist/latest/ocsipersist-dbm-config/Ocsipersist_config/index.html}ocsipersist-dbm-config}.
