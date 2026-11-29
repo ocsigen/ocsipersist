@@ -12,7 +12,22 @@ If you are not using Ocsigen Server's configuration file,
 add libraries [ocsipersist-pgsql] and [ocsipersist-pgsql.settings] to the
 executable in your Dune file, and
 use module {!Ocsipersist_settings}
-to configure the storage file. 
+to configure the connection to the database. Every setting is optional: by
+default, the connection follows the usual PostgreSQL environment variables
+([$PGHOST], [$PGPORT], [$PGUSER], [$PGPASSWORD]), and the name of the
+database is [ocsipersist]. In practice, set the host (or [$PGHOST]):
+otherwise PG'OCaml uses a Unix domain socket directory chosen when it was
+built, which may not exist on your machine. The database must exist:
+Ocsipersist creates its
+tables, not the database. Set the settings before [Ocsipersist.init ()],
+which must be called before the first access to the database.
+
+{[
+let () =
+  Ocsipersist_settings.set_host "localhost";
+  Ocsipersist_settings.set_user "ocsipersist";
+  Ocsipersist.init ()
+]}
 
 {1 Using with Ocsigen Server: ocsipersist-pgsql-config}
 
