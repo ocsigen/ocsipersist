@@ -9,7 +9,8 @@ This page describes how to configure the SQLite backend.
 {1 Using as a library}
 
 If you are not using Ocsigen Server's configuration file,
-add library [ocsipersist-sqlite.settings] in your Dune file, and
+add libraries [ocsipersist-sqlite] and [ocsipersist-sqlite.settings] to the
+executable in your Dune file, and
 use module {!Ocsipersist_settings} to configure the storage file.
 The database file is required: there is no default. The directory of the
 file must exist. Set it before calling [Ocsipersist.init ()] and before

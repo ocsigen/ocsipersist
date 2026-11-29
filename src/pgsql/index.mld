@@ -9,7 +9,8 @@ This page describes how to configure the PostgreSQL backend.
 {1 Using as a library}
 
 If you are not using Ocsigen Server's configuration file,
-add library [ocsipersist-pgsql.settings] in your Dune file, and
+add libraries [ocsipersist-pgsql] and [ocsipersist-pgsql.settings] to the
+executable in your Dune file, and
 use module {!Ocsipersist_settings}
 to configure the storage file. 
 

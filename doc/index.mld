@@ -11,9 +11,12 @@ Three backends currently exist:
 - {{:https://ocsigen.org/ocsipersist/latest/ocsipersist-dbm/index.html}DBM}
 - {{:https://ocsigen.org/ocsipersist/latest/ocsipersist-pgsql/index.html}PostgreSQL}
 
-You choose a backend by installing the corresponding package
-([ocsipersist-sqlite], [ocsipersist-dbm] or [ocsipersist-pgsql]); the unified
-frontend is the same in every case.
+[ocsipersist] is a virtual library: a library can depend on it alone, and the
+program chooses the backend by linking its implementation. With Dune, add
+[ocsipersist-sqlite], [ocsipersist-dbm] or [ocsipersist-pgsql] to the
+[libraries] of the executable. With Ocsigen Server's configuration file, load
+the corresponding [ocsipersist-*-config] extension, which brings the backend.
+The unified frontend is the same in every case.
 
 {1 API reference}
 
@@ -30,9 +33,10 @@ backend-independent signatures and functors shared by every backend.
 
 {1 Backends and configuration}
 
-Each backend ships an [Ocsipersist_settings] library to configure storage from
-OCaml, and an optional [ocsipersist-*-config] package to configure it from
-Ocsigen Server's configuration file:
+Each backend ships an [Ocsipersist_settings] module (library
+[ocsipersist-*.settings]) to configure storage from OCaml, and an optional
+[ocsipersist-*-config] package to configure it from Ocsigen Server's
+configuration file:
 
 - SQLite:
   {{:https://ocsigen.org/ocsipersist/latest/ocsipersist-sqlite/index.html}usage} ·

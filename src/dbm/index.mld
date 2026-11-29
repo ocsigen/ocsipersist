@@ -10,7 +10,8 @@ The DBM backend uses a server process [ocsidbm].
 {1 Using as a library}
 
 If you are not using Ocsigen Server's configuration file,
-add library [ocsipersist-dbm.settings] in your Dune file, and
+add libraries [ocsipersist-dbm] and [ocsipersist-dbm.settings] to the
+executable in your Dune file, and
 use module {!Ocsipersist_settings}
 to configure the storage directory.
 The directory is required: there is no default. Set it before
