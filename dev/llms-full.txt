@@ -11,39 +11,39 @@ Ocsipersist is a collection of libraries defining a unified frontend for a numbe
 
 Three backends currently exist:
 
-- [SQLite](../ocsipersist-sqlite/index.html)
-- [DBM](../ocsipersist-dbm/index.html)
-- [PostgreSQL](../ocsipersist-pgsql/index.html)
-You choose a backend by installing the corresponding package (`ocsipersist-sqlite`, `ocsipersist-dbm` or `ocsipersist-pgsql`); the unified frontend is the same in every case.
+- [SQLite](https://ocsigen.org/ocsipersist/latest/ocsipersist-sqlite/index.html)
+- [DBM](https://ocsigen.org/ocsipersist/latest/ocsipersist-dbm/index.html)
+- [PostgreSQL](https://ocsigen.org/ocsipersist/latest/ocsipersist-pgsql/index.html)
+`ocsipersist` is a virtual library: a library can depend on it alone, and the program chooses the backend by linking its implementation. With Dune, add `ocsipersist-sqlite`, `ocsipersist-dbm` or `ocsipersist-pgsql` to the `libraries` of the executable. With Ocsigen Server's configuration file, load the corresponding `ocsipersist-*-config` extension, which brings the backend. The unified frontend is the same in every case.
 
 ## API reference
 
 The storage frontend is documented in module [`Ocsipersist`](./Ocsipersist.md). It defines several interfaces:
 
-- `Ref` — the simplest to use: persistent references;
-- `Store` — a lower-level interface for persistent values;
-- `Polymorphic` — a polymorphic table (using `Marshal`);
-- `Functorial` — a type-safe table built from a value description.
+- `Ref`: the simplest to use, persistent references;
+- `Store`: a lower-level interface for persistent values;
+- `Polymorphic`: a polymorphic table (using `Marshal`);
+- `Functorial`: a type-safe table built from a value description.
 See [`Ocsipersist`](./Ocsipersist.md) for the full frontend, and [`Ocsipersist_lib`](./../ocsipersist-lib/Ocsipersist_lib.md) for the backend-independent signatures and functors shared by every backend.
 
 ## Backends and configuration
 
-Each backend ships an `Ocsipersist_settings` library to configure storage from OCaml, and an optional `ocsipersist-*-config` package to configure it from Ocsigen Server's configuration file:
+Each backend ships an `Ocsipersist_settings` module (library `ocsipersist-*.settings`) to configure storage from OCaml, and an optional `ocsipersist-*-config` package to configure it from Ocsigen Server's configuration file:
 
-- SQLite: [usage](../ocsipersist-sqlite/index.html) · [server config](../ocsipersist-sqlite-config/Ocsipersist_config/index.html)
-- DBM: [usage](../ocsipersist-dbm/index.html) · [server config](../ocsipersist-dbm-config/Ocsipersist_config/index.html)
-- PostgreSQL: [usage](../ocsipersist-pgsql/index.html) · [server config](../ocsipersist-pgsql-config/Ocsipersist_config/index.html)
+- SQLite: [usage](https://ocsigen.org/ocsipersist/latest/ocsipersist-sqlite/index.html) · [server config](https://ocsigen.org/ocsipersist/latest/ocsipersist-sqlite-config/Ocsipersist_config/index.html)
+- DBM: [usage](https://ocsigen.org/ocsipersist/latest/ocsipersist-dbm/index.html) · [server config](https://ocsigen.org/ocsipersist/latest/ocsipersist-dbm-config/Ocsipersist_config/index.html)
+- PostgreSQL: [usage](https://ocsigen.org/ocsipersist/latest/ocsipersist-pgsql/index.html) · [server config](https://ocsigen.org/ocsipersist/latest/ocsipersist-pgsql-config/Ocsipersist_config/index.html)
 
 
 ---
 
 # ocsipersist-sqlite
 
-SQLite backend for Ocsipersist. For the API documentation see OPAM package [ocsipersist](../ocsipersist/Ocsipersist/index.html). This page describes how to configure the SQLite backend.
+SQLite backend for Ocsipersist. For the API documentation, see module [`Ocsipersist`](https://ocsigen.org/ocsipersist/latest/ocsipersist/Ocsipersist/index.html) of package `ocsipersist`. This page describes how to configure the SQLite backend.
 
 ## Using as a library
 
-If you are not using Ocsigen Server's configuration file, add library `ocsipersist-sqlite.settings` in your Dune file, and use module [`Ocsipersist_settings`](./Ocsipersist_settings.md) to configure the storage file. The database file is required: there is no default. The directory of the file must exist. Set it before calling `Ocsipersist.init ()` and before the first access to the database, otherwise they fail with an error asking for it.
+If you are not using Ocsigen Server's configuration file, add libraries `ocsipersist-sqlite` and `ocsipersist-sqlite.settings` to the executable in your Dune file, and use module [`Ocsipersist_settings`](./Ocsipersist_settings.md) to configure the storage file. The database file is required: there is no default. The directory of the file must exist. Set it before calling `Ocsipersist.init ()` and before the first access to the database, otherwise they fail with an error asking for it.
 
 Creating a persistent reference, a `Store_json` value or a table does not access the database: it is accessed at the first `get`, `set`, `find` or other use of the value. So these values can be created before the file is set, for instance when a module is initialised. `Store.open_store` and `Store.make_persistent` access the database when called. An access that fails because the file is not set yet does not break the value: the next access tries again. The file is read when an access is made, not later in the thread that runs it. Set it once: a table is created once per program, so changing the file afterwards is not supported.
 
@@ -55,18 +55,18 @@ let () =
 
 ## Using with Ocsigen Server: ocsipersist-sqlite-config
 
-If you want to configure Ocsipersist-sqlite from Ocsigen Server's configuration file, use package [ocsipersist-sqlite-config](../ocsipersist-sqlite-config/Ocsipersist_config/index.html).
+If you want to configure Ocsipersist-sqlite from Ocsigen Server's configuration file, use package [ocsipersist-sqlite-config](https://ocsigen.org/ocsipersist/latest/ocsipersist-sqlite-config/Ocsipersist_config/index.html).
 
 
 ---
 
 # ocsipersist-dbm
 
-DBM backend for Ocsipersist. For the API documentation see OPAM package [ocsipersist](../ocsipersist/Ocsipersist/index.html). This page describes how to configure the DBM backend. The DBM backend uses a server process `ocsidbm`.
+DBM backend for Ocsipersist. For the API documentation, see module [`Ocsipersist`](https://ocsigen.org/ocsipersist/latest/ocsipersist/Ocsipersist/index.html) of package `ocsipersist`. This page describes how to configure the DBM backend. The DBM backend uses a server process `ocsidbm`.
 
 ## Using as a library
 
-If you are not using Ocsigen Server's configuration file, add library `ocsipersist-dbm.settings` in your Dune file, and use module [`Ocsipersist_settings`](./Ocsipersist_settings.md) to configure the storage directory. The directory is required: there is no default. Set it before `Ocsipersist.init ()`, otherwise it fails with an error asking for it. By default, ocsidbm writes its errors to the standard error of the program; [`Ocsipersist_settings.set_error_log_path`](./Ocsipersist_settings.md#val-set_error_log_path) sends them to a file instead.
+If you are not using Ocsigen Server's configuration file, add libraries `ocsipersist-dbm` and `ocsipersist-dbm.settings` to the executable in your Dune file, and use module [`Ocsipersist_settings`](./Ocsipersist_settings.md) to configure the storage directory. The directory is required: there is no default. Set it before `Ocsipersist.init ()`, otherwise it fails with an error asking for it. By default, ocsidbm writes its errors to the standard error of the program; [`Ocsipersist_settings.set_error_log_path`](./Ocsipersist_settings.md#val-set_error_log_path) sends them to a file instead.
 
 `Ocsipersist.init ()` connects to ocsidbm: the database can be accessed only after it. Creating a persistent reference, a `Store_json` value or a table does not access the database: it is accessed at the first `get`, `set`, `find` or other use of the value. So these values can be created before `Ocsipersist.init ()`, for instance when a module is initialised. `Store.make_persistent` accesses the database when called. An access made before `Ocsipersist.init ()` fails, without breaking the value: the next access tries again.
 
@@ -78,22 +78,29 @@ let () =
 
 ## Using with Ocsigen Server: ocsipersist-dbm-config
 
-If you want to configure Ocsipersist-dbm from Ocsigen Server's configuration file, use package [ocsipersist-dbm-config](../ocsipersist-dbm-config/Ocsipersist_config/index.html).
+If you want to configure Ocsipersist-dbm from Ocsigen Server's configuration file, use package [ocsipersist-dbm-config](https://ocsigen.org/ocsipersist/latest/ocsipersist-dbm-config/Ocsipersist_config/index.html).
 
 
 ---
 
 # ocsipersist-pgsql
 
-PostgreSQL backend for Ocsipersist. For the API documentation see OPAM package [ocsipersist](../ocsipersist/Ocsipersist/index.html). This page describes how to configure the PostgreSQL backend.
+PostgreSQL backend for Ocsipersist. For the API documentation, see module [`Ocsipersist`](https://ocsigen.org/ocsipersist/latest/ocsipersist/Ocsipersist/index.html) of package `ocsipersist`. This page describes how to configure the PostgreSQL backend.
 
 ## Using as a library
 
-If you are not using Ocsigen Server's configuration file, add library `ocsipersist-pgsql.settings` in your Dune file, and use module [`Ocsipersist_settings`](./Ocsipersist_settings.md) to configure the storage file.
+If you are not using Ocsigen Server's configuration file, add libraries `ocsipersist-pgsql` and `ocsipersist-pgsql.settings` to the executable in your Dune file, and use module [`Ocsipersist_settings`](./Ocsipersist_settings.md) to configure the connection to the database. Every setting is optional: by default, the connection follows the usual PostgreSQL environment variables (`$PGHOST`, `$PGPORT`, `$PGUSER`, `$PGPASSWORD`), and the name of the database is `ocsipersist`. In practice, set the host (or `$PGHOST`): otherwise PG'OCaml uses a Unix domain socket directory chosen when it was built, which may not exist on your machine. The database must exist: Ocsipersist creates its tables, not the database. Set the settings before `Ocsipersist.init ()`, which must be called before the first access to the database.
+
+```ocaml
+let () =
+  Ocsipersist_settings.set_host "localhost";
+  Ocsipersist_settings.set_user "ocsipersist";
+  Ocsipersist.init ()
+```
 
 ## Using with Ocsigen Server: ocsipersist-pgsql-config
 
-If you want to configure Ocsipersist-pgsql from Ocsigen Server's configuration file, use package [ocsipersist-pgsql-config](../ocsipersist-pgsql-config/Ocsipersist_config/index.html).
+If you want to configure Ocsipersist-pgsql from Ocsigen Server's configuration file, use package [ocsipersist-pgsql-config](https://ocsigen.org/ocsipersist/latest/ocsipersist-pgsql-config/Ocsipersist_config/index.html).
 
 
 ---
@@ -136,9 +143,9 @@ The entry point of this library is the module: [`Ocsipersist_config`](./Ocsipers
 
 # Module `Ocsipersist`
 
-Persistent key-value store interface for OCaml. This is a virtual library defining a unified frontend for a number of key-value storage implementations. Implementations of the following backends currently exist: SQLite, DBM, PostgreSQL. You can choose the backend you prefer by installing packages `ocsipersist-sqlite`, `ocsipersist-dbm` or `ocsipersist-pgsql`.
+Persistent key-value store interface for OCaml. This is a virtual library defining a unified frontend for a number of key-value storage implementations. Implementations of the following backends currently exist: SQLite, DBM, PostgreSQL. A program chooses the backend by linking its implementation: add `ocsipersist-sqlite`, `ocsipersist-dbm` or `ocsipersist-pgsql` to the libraries of the executable, or, with Ocsigen Server's configuration file, load the corresponding `ocsipersist-*-config` extension.
 
-Library `Ocsipersist_settings`, provided by each of the backends, contain the configuration options for your stores.
+Module `Ocsipersist_settings`, provided by each of the backends, contains the configuration options for your stores.
 
 Packages `ocsipersist-sqlite-config`, `ocsipersist-dbm-config` and `ocsipersist-pgsql-config` add the possibility to configure the corresponding backends from Ocsigen Server's configuration file.
 
@@ -146,9 +153,9 @@ Ocsipersist is used by Eliom for persistent session storages and references.
 
 Ocsipersist defines several interfaces:
 
-- `Ref` is the simpler the use: it provides persistent references
+- `Ref` is the simplest to use: it provides persistent references
 - `Store` is a lower level interface for persistent values
-- `Polymorphic` is a polymorphic table, using Mahshal
+- `Polymorphic` is a polymorphic table, using `Marshal`
 - `Functorial` is a typed interface for your own data type
 Creating a persistent value with [`Ref.ref`](./Ocsipersist-Ref.md#val-ref), [`Ref_json.ref`](./Ocsipersist-Ref_json.md#val-ref) or [`Store_json.make_persistent`](./Ocsipersist-Store_json.md#val-make_persistent), or a table with [`Polymorphic.open_table`](./Ocsipersist-Polymorphic.md#val-open_table) or [`Functorial.Table`](./Ocsipersist-Functorial-Table.md), does not access the database. The database is accessed at the first use of the value or table, and if that access fails, for instance because the backend is not configured yet, the next one tries again. So they can be created when a module is initialised, before the backend is configured. On the contrary, [`Store.open_store`](./Ocsipersist-Store.md#val-open_store) (except with DBM) and [`Store.make_persistent`](./Ocsipersist-Store.md#val-make_persistent) access the database when called.
 
@@ -168,7 +175,7 @@ val r : int Ocsipersist.Ref.t = <abstr>
 ```ocaml
 module Functorial : Ocsipersist_lib.Sigs.FUNCTORIAL
 ```
-Functorial frontent. Allows for custom (de)serialisation functions, which keeps data human-readable in the backend.
+Functorial frontend. Allows for custom (de)serialisation functions, which keeps data human-readable in the backend.
 
 ```ocaml
 module type TABLE = Ocsipersist_lib.Sigs.TABLE
@@ -178,7 +185,7 @@ Table representation as generated by the functor [`Functorial.Table`](./Ocsipers
 ```ocaml
 module Polymorphic : Ocsipersist_lib.Sigs.POLYMORPHIC
 ```
-Polymorphic frontent. Relies on `Marshal` for (de)serialisation, which means that data will be stored in the backend in a fashion that is not necessarily easily readable by non-OCaml-based life forms. If this is an issue for you, you can rely on the functorial frontend instead.
+Polymorphic frontend. Relies on `Marshal` for (de)serialisation, which means that data will be stored in the backend in a fashion that is not necessarily easily readable by non-OCaml-based life forms. If this is an issue for you, you can rely on the functorial frontend instead.
 
 ```ocaml
 type 'value table = 'value Polymorphic.table
@@ -303,17 +310,18 @@ If you are using the DBM backend of Ocsipersist with Ocsigen Server with a confi
 
 # Module `Ocsipersist_config`
 
-If you are using the PostgreSQL backend of Ocsipersist with Ocsigen Server with a configuration file, install package `ocsipersist-pgsql-config` and use the following configuration tags. All attributes of the `database` tag are optional.
+If you are using the PostgreSQL backend of Ocsipersist with Ocsigen Server with a configuration file, install package `ocsipersist-pgsql-config` and use the following configuration tags. All attributes of the `database` tag are optional: `host`, `port`, `user`, `password`, `database` (the name of the database, `"ocsipersist"` by default), `unix_domain_socket_dir` and `size_conn_pool` (the maximum number of connections, `16` by default). They have the same meaning and defaults as the functions of `Ocsipersist_settings` in package `ocsipersist-pgsql`. The database must exist: Ocsipersist creates its tables, not the database.
 
-One can either define a host to connect to:
+One can either define a host to connect to (the values below are examples):
 
 ```xml
 <extension findlib-package="ocsipersist-pgsql-config">
   <database
      host="localhost"
-     port="3000"
+     port="5432"
      user="ocsipersist"
      password="<secret>"
+     database="ocsipersist"
      size_conn_pool = "16"
   />
 </extension>
@@ -2410,27 +2418,44 @@ val set : t -> T.v -> unit Lwt.t
 
 # Module `Ocsipersist_settings`
 
+Settings of the PostgreSQL backend, for programs that do not use Ocsigen Server's configuration file. Set them before `Ocsipersist.init ()`.
+
+Unless stated otherwise, a setting that is not set falls back on the default of PG'OCaml, which reads the usual PostgreSQL environment variables. The database must exist: Ocsipersist creates its tables, not the database.
+
 ```ocaml
 val set_host : string -> unit
 ```
+`set_host host` sets the host of the PostgreSQL server. A `host` starting with `/` is the directory of a Unix domain socket. Defaults to `$PGHOST`, or else a Unix domain socket in a directory chosen when PG'OCaml was built, which may not suit your system: in practice, set the host, or `$PGHOST`. Setting both a host and [`set_unix_domain_socket_dir`](./#val-set_unix_domain_socket_dir) makes the first access to the database fail.
+
 ```ocaml
 val set_port : int -> unit
 ```
+`set_port port` sets the port of the PostgreSQL server. Defaults to `$PGPORT`, or else `5432`.
+
 ```ocaml
 val set_user : string -> unit
 ```
+`set_user user` sets the user name. Defaults to `$PGUSER`, or else the name of the user running the program.
+
 ```ocaml
 val set_password : string -> unit
 ```
+`set_password password` sets the password. Defaults to `$PGPASSWORD`, or else an empty password.
+
 ```ocaml
 val set_database : string -> unit
 ```
+`set_database name` sets the name of the database. Defaults to `"ocsipersist"`: `$PGDATABASE` is not used.
+
 ```ocaml
 val set_unix_domain_socket_dir : string -> unit
 ```
+`set_unix_domain_socket_dir dir` connects through the Unix domain socket of the server in directory `dir`, instead of a host.
+
 ```ocaml
 val set_connexion_pool_size : int -> unit
 ```
+`set_connexion_pool_size n` sets the maximum number of connections to the database. Defaults to `16`.
 
 
 ---
@@ -2754,7 +2779,7 @@ val decode : internal -> t
 
 # Module `Ocsipersist.Functorial`
 
-Functorial frontent. Allows for custom (de)serialisation functions, which keeps data human-readable in the backend.
+Functorial frontend. Allows for custom (de)serialisation functions, which keeps data human-readable in the backend.
 
 ```ocaml
 type internal
@@ -2778,7 +2803,7 @@ module Column : sig ... end
 
 # Module `Ocsipersist.Polymorphic`
 
-Polymorphic frontent. Relies on `Marshal` for (de)serialisation, which means that data will be stored in the backend in a fashion that is not necessarily easily readable by non-OCaml-based life forms. If this is an issue for you, you can rely on the functorial frontend instead.
+Polymorphic frontend. Relies on `Marshal` for (de)serialisation, which means that data will be stored in the backend in a fashion that is not necessarily easily readable by non-OCaml-based life forms. If this is an issue for you, you can rely on the functorial frontend instead.
 
 ```ocaml
 type 'value table

@@ -155,12 +155,13 @@
 
       </nav>
       <article class="rightcol">
-        <header class="odoc-preamble"><h1>Module <code><span>Ocsipersist_config</span></code></h1><p>If you are using the PostgreSQL backend of Ocsipersist with Ocsigen Server with a configuration file, install package <code>ocsipersist-pgsql-config</code> and use the following configuration tags. All attributes of the <code>database</code> tag are optional.</p><p>One can either define a host to connect to:</p><pre class="language-xml"><code>&lt;extension findlib-package=&quot;ocsipersist-pgsql-config&quot;&gt;
+        <header class="odoc-preamble"><h1>Module <code><span>Ocsipersist_config</span></code></h1><p>If you are using the PostgreSQL backend of Ocsipersist with Ocsigen Server with a configuration file, install package <code>ocsipersist-pgsql-config</code> and use the following configuration tags. All attributes of the <code>database</code> tag are optional: <code>host</code>, <code>port</code>, <code>user</code>, <code>password</code>, <code>database</code> (the name of the database, <code>&quot;ocsipersist&quot;</code> by default), <code>unix_domain_socket_dir</code> and <code>size_conn_pool</code> (the maximum number of connections, <code>16</code> by default). They have the same meaning and defaults as the functions of <code>Ocsipersist_settings</code> in package <code>ocsipersist-pgsql</code>. The database must exist: Ocsipersist creates its tables, not the database.</p><p>One can either define a host to connect to (the values below are examples):</p><pre class="language-xml"><code>&lt;extension findlib-package=&quot;ocsipersist-pgsql-config&quot;&gt;
   &lt;database
      host=&quot;localhost&quot;
-     port=&quot;3000&quot;
+     port=&quot;5432&quot;
      user=&quot;ocsipersist&quot;
      password=&quot;&lt;secret&gt;&quot;
+     database=&quot;ocsipersist&quot;
      size_conn_pool = &quot;16&quot;
   /&gt;
 &lt;/extension&gt;</code></pre><p>Or a UNIX domain socket:</p><pre class="language-xml"><code>&lt;extension findlib-package=&quot;ocsipersist-pgsql-config&quot;&gt;
