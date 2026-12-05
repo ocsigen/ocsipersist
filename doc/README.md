@@ -16,7 +16,7 @@ sources are also what ocaml.org renders.
 Ocsipersist ships several packages (a common interface plus the pgsql/sqlite/dbm
 backends), so the API is built with a plain `dune build @doc --profile release`
 (no client/server split, no odoc-driver). The page theming and the left
-navigation — which package goes in which section — are declared in
+navigation (which package goes in which section) are declared in
 [`doc/wodoc`](wodoc) (`(packages …)` + `(nav …)`). See the
 [wodoc README](https://github.com/ocsigen/wodoc) for the config syntax.
 
@@ -44,14 +44,14 @@ replaces only the `dev/` directory; the other version directories already on
 ## Releasing a stable version
 
 The CI builds only `dev/`. To publish a stable version, trigger the
-**Documentation** workflow's `release` job with the **version** input — either:
+**Documentation** workflow's `release` job with the **version** input, either:
 
 - **CLI** (from a clone of the repo): `gh workflow run doc.yml -f version=1.2.3`
 - **GitHub UI**: repo → *Actions* → *Documentation* (left sidebar) → *Run workflow*
   (top-right) → set **version** (e.g. `1.2.3`) → *Run workflow*.
 
 The `release` job freezes the current `dev/` docs as `/<version>/`, repoints the
-`latest` symlink, writes the root redirect and refreshes `versions.json` — via
+`latest` symlink, writes the root redirect and refreshes `versions.json`, via
 `wodoc release --from dev --version <version>`. No rebuild: the docs of a release
 are exactly the `dev` docs at that point.
 
