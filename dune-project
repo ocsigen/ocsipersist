@@ -87,7 +87,7 @@
   (lwt (>= 5.7.0))
   logs
   ocsipersist
-  sqlite3
+  (sqlite3 (>= 5.4.2))
   (js_of_ocaml-ppx_deriving_json :with-test)))
 
 (package
