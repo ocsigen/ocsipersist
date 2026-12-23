@@ -45,6 +45,9 @@ Bug fixes:
   opened, the connection to the old file, closed by then, is dropped.
   Before, the next access with the old file used it and failed, and
   closing it again at exit raised.
+* SQLite: requires sqlite3 5.4.2. With sqlite3 5.4.1, a statement could be
+  finalized twice, by a thread and by the garbage collector, which crashed the
+  program.
 
 ## 3.1.2 (2026-09-27)
 
